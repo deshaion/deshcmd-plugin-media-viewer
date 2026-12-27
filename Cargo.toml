@@ -1,0 +1,21 @@
+[package]
+name = "deshcmd-media"
+version = "0.2.0"
+edition = "2024"
+rust-version = "1.95"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+deshcmd-viewer-sdk = { git = "https://github.com/deshaion/deshcmd.git", rev = "429d55fd26f1de0e530c1589b6f909de7d7f18a8" }
+symphonia = { version = "0.5.5", default-features = false, features = ["aac", "alac", "aiff", "flac", "isomp4", "mp3", "ogg", "pcm", "vorbis", "wav"] }
+serde_json = "1"
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[dev-dependencies]
+deshcmd-viewer-host = { git = "https://github.com/deshaion/deshcmd.git", rev = "429d55fd26f1de0e530c1589b6f909de7d7f18a8" }
+tempfile = "3"
